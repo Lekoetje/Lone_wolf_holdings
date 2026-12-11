@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lone Wolf Holdings | Vehicle Registration & Permits</title>
+    <meta name="description" content="Legally registered agency in Lesotho for vehicle registration, permits, and number plates.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ---------- ROOT & GLOBAL ---------- */
+        :root {
+            --color-primary: #0f6f6f;
+            --color-primary-dark: #0b5252;
+            --color-light: #f8fafc;
+            --color-text: #1e293b;
+            --color-text-light: #64748b;
+            --radius: 8px;
+        }
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Inter',sans-serif;background:var(--color-light);color:var(--color-text);line-height:1.6}
+
+        /* ---------- HEADER ---------- */
+        header{background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.1);padding:1rem 0;position:sticky;top:0;z-index:100}
+        .header-container{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto;padding:0 1rem}
+        .logo{font-size:1.4rem;font-weight:700;color:var(--color-primary)}
+        .logo span{color:var(--color-primary-dark)}
+        
+        /* Mobile menu */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 2rem;
+            height: 2rem;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+        }
+        
+        .menu-toggle span {
+            width: 2rem;
+            height: 0.25rem;
+            background: var(--color-primary);
+            border-radius: 10px;
+            transition: all 0.3s linear;
+            position: relative;
+            transform-origin: 1px;
+        }
+        
+        nav ul{display:flex;gap:1.5rem;list-style:none}
+        nav a{text-decoration:none;color:var(--color-text);font-weight:600;font-size:0.9rem}
+        nav a:hover{color:var(--color-primary)}
+        .call-now{background:var(--color-primary);color:#fff;padding:.5rem 1rem;border-radius:var(--radius);text-decoration:none;font-weight:700;display:flex;align-items:center;gap:.5rem;font-size:0.9rem}
+
+        /* ---------- HERO SLIDESHOW ---------- */
+        .hero{position:relative;height:50vh;overflow:hidden}
+        .hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.5s ease-in-out}
+        .hero-slide.active{opacity:1}
+        .hero-content{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;background:rgba(0,0,0,.45);color:#fff;text-align:center;padding:1.5rem}
+        .hero-content h1{font-size:1.8rem;margin-bottom:1rem}
+        .hero-content p{font-size:1rem;max-width:100%;margin-bottom:1.5rem}
+        .hero-buttons{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+        .btn{padding:.7rem 1.5rem;border-radius:var(--radius);text-decoration:none;font-weight:600;transition:all .3s;font-size:0.9rem}
+        .btn-primary{background:var(--color-primary);color:#fff}
+        .btn-primary:hover{background:var(--color-primary-dark);transform:translateY(-2px)}
+        .btn-secondary{background:transparent;color:#fff;border:2px solid #fff}
+        .btn-secondary:hover{background:#fff;color:var(--color-primary)}
+        .trust-badge{background:#fff;padding:0.8rem;border-radius:var(--radius);box-shadow:0 4px 12px rgba(0,0,0,.1);display:inline-flex;align-items:center;gap:.5rem;font-weight:600;color:var(--color-primary-dark);font-size:0.9rem;margin-top:1rem}
+
+        /* ---------- SECTIONS ---------- */
+        .container{max-width:1200px;margin:0 auto;padding:0 1rem}
+        .services, .how-it-works, .contact{padding:3rem 0}
+        .section-title{text-align:center;margin-bottom:2.5rem}
+        .section-title h2{font-size:1.8rem;color:var(--color-primary-dark);margin-bottom:1rem}
+        .section-title p{color:var(--color-text-light);max-width:600px;margin:0 auto;font-size:0.95rem}
+        .services-tabs{display:flex;justify-content:center;gap:0.8rem;margin-bottom:2rem;flex-wrap:wrap}
+        .tab-btn{padding:0.8rem 1.2rem;background:#e2e8f0;border:none;border-radius:var(--radius);font-weight:600;cursor:pointer;font-size:0.9rem;display:flex;align-items:center;gap:0.5rem}
+        .tab-btn.active{background:var(--color-primary);color:#fff}
+        .service-content{display:none}
+        .service-content.active{display:block}
+        .service-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem}
+        
+        /* Service Cards */
+        .service-card{
+            background:#fff;
+            padding: 1.2rem;
+            border-radius:var(--radius);
+            box-shadow:0 4px 8px rgba(0,0,0,.08);
+            height: 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+        .service-card h3{
+            color:var(--color-primary-dark);
+            margin-bottom: 0.4rem;
+            font-size: 1.1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .service-card p{
+            color:var(--color-text-light);
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        .service-card i {
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-primary);
+        }
+        
+        .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem}
+        .step{text-align:center;padding:1.5rem;background:#fff;border-radius:var(--radius);box-shadow:0 4px 8px rgba(0,0,0,.08)}
+        .step-number{width:45px;height:45px;background:var(--color-primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:700;margin:0 auto 1rem}
+        .step h3{font-size:1.1rem;margin-bottom:0.5rem}
+        .step p{font-size:0.9rem;color:var(--color-text-light)}
+        
+        .contact-grid{display:grid;grid-template-columns:1fr;gap:2rem}
+        .contact-info{background:var(--color-primary);color:#fff;padding:1.5rem;border-radius:var(--radius)}
+        .contact-info h3{font-size:1.4rem;margin-bottom:1.5rem}
+        .contact-detail{display:flex;gap:1rem;margin-bottom:1.5rem;align-items:flex-start}
+        .contact-detail i{font-size:1.2rem;margin-top:0.3rem}
+        .contact-detail h4{font-size:1rem;margin-bottom:0.3rem}
+        .contact-detail p{font-size:0.9rem;opacity:0.9}
+        
+        .contact-form{background:#fff;padding:1.5rem;border-radius:var(--radius);box-shadow:0 4px 12px rgba(0,0,0,.1)}
+        .contact-form h3{font-size:1.4rem;margin-bottom:1.5rem;color:var(--color-primary-dark)}
+        .form-group{margin-bottom:1.2rem}
+        .form-group label{display:block;margin-bottom:.5rem;font-weight:600;font-size:0.9rem}
+        .form-group input,.form-group textarea,.form-group select{width:100%;padding:.7rem;border:1px solid #cbd5e1;border-radius:var(--radius);font-family:inherit;font-size:0.9rem}
+        .form-group textarea{height:120px;resize:vertical}
+        
+        /* Sticky call button */
+        .sticky-call {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--color-primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 99;
+            font-size: 1.2rem;
+        }
+        .sticky-call:hover {
+            background: var(--color-primary-dark);
+            transform: scale(1.1);
+        }
+
+        /* ---------- FOOTER ---------- */
+        footer{background:var(--color-primary-dark);color:#fff;padding:2.5rem 0;text-align:center}
+        .footer-content{display:flex;flex-direction:column;gap:1.5rem}
+        .footer-note{font-weight:600;font-size:1.1rem}
+        .copyright{color:#cbd5e1;font-size:0.9rem}
+
+        /* ---------- MOBILE RESPONSIVE ---------- */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: row;
+                padding: 0 1rem;
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+            
+            nav {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: white;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                padding: 1rem;
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: all 0.3s ease;
+                pointer-events: none;
+            }
+            
+            nav.active {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: all;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .call-now {
+                display: none;
+            }
+            
+            .hero {
+                height: 60vh;
+            }
+            
+            .hero-content h1 {
+                font-size: 1.6rem;
+            }
+            
+            .hero-content p {
+                font-size: 0.95rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .services-tabs {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .tab-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .steps {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+            
+            .contact-detail {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .sticky-call {
+                bottom: 15px;
+                right: 15px;
+                width: 45px;
+                height: 45px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.2rem;
+            }
+            
+            .hero {
+                height: 70vh;
+            }
+            
+            .hero-content {
+                padding: 1rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 1.4rem;
+            }
+            
+            .service-card {
+                height: auto;
+                min-height: 130px;
+                padding: 1rem;
+            }
+            
+            .step {
+                padding: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header>
+    <div class="header-container">
+        <div class="logo">LONE<span> WOLF</span></div>
+        <button class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav id="mainNav">
+            <ul>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <a href="tel:+26657862466" class="call-now">
+            <i class="fas fa-phone"></i> Call Now
+        </a>
+    </div>
+</header>
+
+<!-- ========== HERO SLIDESHOW ========== -->
+<section class="hero">
+    <!-- Slide 1 -->
+    <div class="hero-slide active" style="background-image:url('Logos/H.jpg');"></div>
+    <!-- Slide 2 -->
+    <div class="hero-slide" style="background-image:url('Logos/F.jpg');"></div>
+
+    <!-- Content overlay -->
+    <div class="hero-content">
+        <h1>Vehicle Registration & Permits Made Easy</h1>
+        <p>We handle the government paperwork for you. Fast, reliable, and legally registered in Lesotho.</p>
+        <div class="hero-buttons">
+            <a href="#services" class="btn btn-primary">Our Services</a>
+            <a href="tel:+26657862466" class="btn btn-secondary">Call Us Now</a>
+        </div>
+        <div class="trust-badge">
+            <i class="fas fa-shield-check"></i> Legally Registered Agency
+        </div>
+    </div>
+</section>
+
+<!-- ========== SERVICES SECTION ========== -->
+<section class="services" id="services">
+    <div class="container">
+        <div class="section-title">
+            <h2>Our Services</h2>
+            <p>Complete vehicle documentation services with efficiency and reliability</p>
+        </div>
+
+        <div class="services-tabs">
+            <button class="tab-btn active" data-tab="registration"><i class="fas fa-car"></i> Vehicle Registration</button>
+            <button class="tab-btn" data-tab="permits"><i class="fas fa-file-alt"></i> Permits</button>
+            <button class="tab-btn" data-tab="plates"><i class="fas fa-id-card"></i> Number Plates</button>
+        </div>
+
+        <div class="service-content active" id="registration-content">
+            <div class="service-grid">
+                <div class="service-card"><h3><i class="fas fa-certificate"></i> Road Worthy</h3><p>Certification for vehicle roadworthiness</p></div>
+                <div class="service-card"><h3><i class="fas fa-globe"></i> Interpol Clearance</h3><p>International police verification</p></div>
+                <div class="service-card"><h3><i class="fas fa-receipt"></i> VAT 11</h3><p>Value Added Tax processing</p></div>
+                <div class="service-card"><h3><i class="fas fa-sync-alt"></i> Disc Renewals</h3><p>License disc renewal services</p></div>
+                <div class="service-card"><h3><i class="fas fa-exchange-alt"></i> Change of Ownership</h3><p>Official ownership transfer</p></div>
+                <div class="service-card"><h3><i class="fas fa-tag"></i> Change of Number Plate</h3><p>Process new plates</p></div>
+            </div>
+        </div>
+
+        <div class="service-content" id="permits-content">
+            <div class="service-grid">
+                <div class="service-card"><h3><i class="fas fa-file-invoice"></i> Special Permit</h3><p>Special circumstance permits</p></div>
+                <div class="service-card"><h3><i class="fas fa-file-contract"></i> A Permit</h3><p>Category A permit services</p></div>
+                <div class="service-card"><h3><i class="fas fa-file-signature"></i> B Permit</h3><p>Category B permit processing</p></div>
+                <div class="service-card"><h3><i class="fas fa-file-certificate"></i> F Permit</h3><p>Category F applications</p></div>
+            </div>
+        </div>
+
+        <div class="service-content" id="plates-content">
+            <div class="service-grid">
+                <div class="service-card"><h3><i class="fas fa-id-card"></i> Standard Plates</h3><p>Government-issue plates</p></div>
+                <div class="service-card"><h3><i class="fas fa-star"></i> Personalized Plates</h3><p>Custom text plates</p></div>
+                <div class="service-card"><h3><i class="fas fa-qrcode"></i> Special Series</h3><p>Special series plates</p></div>
+                <div class="service-card"><h3><i class="fas fa-truck-pickup"></i> Replacement Plates</h3><p>Lost/damaged plate replacement</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== HOW IT WORKS ========== -->
+<section class="how-it-works" id="how-it-works">
+    <div class="container">
+        <div class="section-title">
+            <h2>How It Works</h2>
+            <p>Simple 4-step process to get your documents done quickly</p>
+        </div>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Contact Us</h3>
+                <p>Call, WhatsApp, or visit us</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Submit Documents</h3>
+                <p>Send us the required paperwork</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>We Process</h3>
+                <p>We handle all government forms</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Receive Completion</h3>
+                <p>Pick up your finished documents</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section class="contact" id="contact">
+    <div class="container">
+        <div class="section-title">
+            <h2>Contact Us</h2>
+            <p>Reach out for any vehicle documentation needs</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3>Get In Touch</h3>
+                <div class="contact-detail">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <h4>Phone / WhatsApp</h4>
+                        <p><a href="https://wa.me/26657862466" target="_blank" rel="noopener noreferrer">WhatsApp: (+266) 57862466</a></p>
+                        <p><a href="tel:+26666250183">(+266) 66250183</a></p>
+                    </div>
+                </div>
+                <div class="contact-detail">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <h4>Working Hours</h4>
+                        <p>Mon-Fri 8:00-17:00</p>
+                        <p>Sat 9:00-13:00</p>
+                    </div>
+                </div>
+                <div class="contact-detail">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h4>Location</h4>
+                        <p>Maseru, Lesotho</p>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form">
+                <h3>Send Us a Message</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label>Your Name</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Service Needed</label>
+                        <select id="service">
+                            <option value="">Select a service</option>
+                            <option value="registration">Vehicle Registration</option>
+                            <option value="permits">Permits</option>
+                            <option value="plates">Number Plates</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea id="message"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-note">Lone Wolf Holdings - Legally Registered Agency</div>
+            <div class="copyright">&copy; 2023 Lone Wolf Holdings. All rights reserved.</div>
+        </div>
+    </div>
+</footer>
+
+<!-- ========== STICKY CALL BUTTON ========== -->
+<a href="https://wa.me/26657862466" class="sticky-call" target="_blank" rel="noopener noreferrer" aria-label="Chat with Lone Wolf Holdings on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+<!-- ========== SCRIPTS ========== -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    
+    menuToggle.addEventListener('click', () => {
+        mainNav.classList.toggle('active');
+        menuToggle.classList.toggle('active');
+    });
+    
+    // Close menu when clicking outside
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('nav') && !e.target.closest('.menu-toggle') && mainNav.classList.contains('active')) {
+            mainNav.classList.remove('active');
+            menuToggle.classList.remove('active');
+        }
+    });
+
+    // Tabs functionality
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.service-content');
+    
+    tabBtns.forEach(btn => btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        tabContents.forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(`${btn.dataset.tab}-content`).classList.add('active');
+    }));
+
+    /* WhatsApp form */
+    document.getElementById('contactForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const n = document.getElementById('name').value.trim();
+        const p = document.getElementById('phone').value.trim();
+        const s = document.getElementById('service').value || 'other';
+        const m = document.getElementById('message').value.trim();
+        const h = {registration:'Vehicle Registration',permits:'Permits',plates:'Number Plates',other:'General Enquiry'}[s];
+        let message = `Hello Lone Wolf, I need help with *${h}*.`;
+        if (n) message += `\n\nName: ${n}`;
+        if (p) message += `\nPhone: ${p}`;
+        if (m) message += `\n\n${m}`;
+        window.open(`https://wa.me/26657862466?text=${encodeURIComponent(message)}`, '_blank');
+        e.target.reset();
+    });
+
+    /* Hero slideshow */
+    const slides = document.querySelectorAll('.hero-slide');
+    let idx = 0;
+    setInterval(() => {
+        slides[idx].classList.remove('active');
+        idx = (idx + 1) % slides.length;
+        slides[idx].classList.add('active');
+    }, 5000);
+});
+</script>
+</body>
+</html>
